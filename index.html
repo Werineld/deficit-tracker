@@ -60,8 +60,8 @@ button:disabled{opacity:.45;cursor:default}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
 .chip small{color:var(--mut)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--btn);color:var(--btnInk);border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;max-width:calc(100% - 32px);box-shadow:0 12px 32px rgb(0 0 0 / .25)}
-.toast button{background:transparent;border-color:var(--btnInk);color:var(--btnInk);min-height:36px;padding:0 12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--btn);color:var(--btnInk);border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100% - 32px);box-shadow:0 12px 32px rgb(0 0 0 / .25)}
+.toast button{white-space:nowrap;background:transparent;border-color:var(--btnInk);color:var(--btnInk);min-height:36px;padding:0 12px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
 /* auth */
 .authwrap{min-height:70vh;display:grid;place-items:center;padding-block:24px}
@@ -216,26 +216,57 @@ dt{color:var(--mut)}dd{margin:0;font-variant-numeric:tabular-nums}
 .pt.last{fill:var(--ink);stroke:var(--ink)}
 .lv{fill:var(--ink);font:600 15px var(--body)}
 .fc{font-size:15px;margin-top:8px}
+#people,#plans,.charts{grid-template-columns:minmax(0,1fr)}
+#people>.card,#plans>.card{max-width:860px}
+.meal.empty{display:none}
+.dragging .meal.empty{display:block}
+.dragging .meal{border-radius:8px}
+.meal.drop{background:color-mix(in srgb,var(--c) 14%,transparent);outline:2px dashed var(--c);outline-offset:2px}
+.meal.empty h3 span{font-style:italic}
+.meal li.dr{grid-template-columns:26px minmax(0,1fr) auto 40px}
+.meal li.dr .x{grid-column:4}
+.meal li.dr .em{grid-column:2/4}
+.grip{grid-row:1/3;display:grid;place-items:center;width:26px;min-height:40px;color:var(--mut);cursor:grab;touch-action:none;font-size:18px;line-height:1;user-select:none;-webkit-user-select:none}
+.grip:hover{color:var(--ink)}
+.meal li.rl{grid-template-columns:minmax(0,1fr) auto}
+.meal li.rl .em{grid-column:1/-1}
+.dragsrc{opacity:.35}
+.ghost-li{position:fixed;left:0;top:0;z-index:60;pointer-events:none;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:grabbing}
+.ghost-li .grip,.ghost-li .x{display:none}
+.ghost-li .em{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.ghost-li .en{pointer-events:none}
+body.nosel{user-select:none;-webkit-user-select:none}
+.edw{flex-wrap:wrap}
+.fform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
+.frow small{display:block;color:var(--mut)}
+#freq,#fbattle{margin:16px 0}
+#fpeople{margin:16px 0}
+#flists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:10px;background:var(--over);color:#fff;font:700 12px/1 var(--body)}
+.card.ro h2 .sub{font:500 15px var(--body)}
 @media(max-width:900px){.add{grid-template-columns:minmax(0,1fr) 7em auto}.add .qwrap{grid-column:1/-1}
  .quick{grid-template-columns:repeat(4,minmax(0,1fr))}.quick .qn{grid-column:1/-1}.quick button{grid-column:1/-1}
  .pform{grid-template-columns:repeat(4,minmax(0,1fr))}.pform .nm{grid-column:span 2}.pform .ct2{grid-column:span 2}
  .wform{grid-template-columns:repeat(3,minmax(0,1fr))}.wform .seg{grid-column:1/-1}.wform button{grid-column:1/-1}}
 @media(max-width:760px){.people,.plans,.charts,.sgrid{grid-template-columns:minmax(0,1fr)}
- .tabs{display:none}.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
- .bnav a{font-size:16px;padding:0 4px}.wrap{padding-bottom:96px}.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+ #flists,.fform{grid-template-columns:minmax(0,1fr)}
+ .tabs{display:none}.bnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+ .bnav a{font-size:15px;padding:0 2px;position:relative}.bnav .cnt{position:absolute;top:1px;right:1px;margin:0;min-width:16px;height:16px;font-size:11px}.wrap{padding-bottom:96px}.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:520px){.datebar h2{font-size:22px;min-width:0;flex:1}.add{grid-template-columns:minmax(0,1fr) auto}.add>button{grid-column:1/-1}
  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid .wide{grid-column:span 2}
  .card{padding:16px}td,th{padding:7px 6px}.fun{text-align:left}.brow{grid-template-columns:5em minmax(0,1fr) 3em}
  .blab span:nth-child(even){visibility:hidden}}
+@media(max-width:430px){.bnav{gap:0;padding-left:4px;padding-right:4px}.bnav a{font-size:13px;letter-spacing:-.01em}}
 @media(prefers-reduced-motion:reduce){.meter i,.bar i{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand"><h1>Дефицит на двоих</h1><div class="me" hidden><span class="sub">Я</span><div class="seg" id="meSeg" role="group" aria-label="Кто я"></div></div></div>
+  <div class="brand"><h1>Дефицит на двоих</h1></div>
   <nav class="tabs" aria-label="Разделы" hidden>
-    <a href="#diary" data-tab="diary">Дневник</a><a href="#stats" data-tab="stats">Статистика</a><a href="#products" data-tab="products">Продукты</a><a href="#plan" data-tab="plan">План</a><a href="#weight" data-tab="weight">Вес</a>
+    <a href="#diary" data-tab="diary">Дневник</a><a href="#stats" data-tab="stats">Статистика</a><a href="#products" data-tab="products">Продукты</a><a href="#plan" data-tab="plan">План</a><a href="#weight" data-tab="weight">Вес</a><a href="#friends" data-tab="friends">Друзья<b class="cnt" hidden></b></a>
   </nav>
   <div class="userbox" id="userbox" hidden><span id="uemail"></span><button type="button" class="ghost" id="logout">Выйти</button></div>
 </header>
@@ -244,7 +275,7 @@ dt{color:var(--mut)}dd{margin:0;font-variant-numeric:tabular-nums}
 <section id="auth" class="authwrap">
   <form id="authForm" class="card authcard">
     <h2 id="authTitle">Вход</h2>
-    <p class="sub" style="margin:0">Общий дневник питания на двоих: калории, БЖУ, вода, вес и статистика.</p>
+    <p class="sub" style="margin:0">Дневник питания на дефиците: калории, БЖУ, вода, вес и статистика. Друзья видят ваш прогресс, только если вы приняли их запрос на подписку.</p>
     <label id="emailL">Почта<input id="aEmail" type="email" autocomplete="email" required></label>
     <label id="passL">Пароль<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
     <button id="authBtn">Войти</button>
@@ -266,7 +297,6 @@ dt{color:var(--mut)}dd{margin:0;font-variant-numeric:tabular-nums}
   </div>
   <section class="card addcard">
     <div class="addhead">
-      <div class="seg" id="whoSeg" role="group" aria-label="Кто ел"></div>
       <select id="meal" aria-label="Приём пищи"></select>
       <div class="seg" id="modeSeg" role="group" aria-label="Способ записи">
         <button type="button" data-mode="product">Продукт</button>
@@ -313,7 +343,7 @@ dt{color:var(--mut)}dd{margin:0;font-variant-numeric:tabular-nums}
     <label>Ккал<input id="pk" inputmode="decimal"></label><label>Белки<input id="pp" inputmode="decimal"></label>
     <label>Жиры<input id="pf" inputmode="decimal"></label><label>Углев.<input id="pcb" inputmode="decimal"></label>
     <div class="row2">
-      <label>Порция<input id="pu" placeholder="шт"></label><label>Граммов в порции<input id="pug" inputmode="decimal" placeholder="55"></label>
+      <label>Порция, слово<input id="pu" placeholder="шт, ломтик, стакан"></label><label>Граммов в порции<input id="pug" inputmode="decimal" placeholder="55"></label>
       <label class="ck"><input type="checkbox" id="pfav"> Избранное</label><span class="sp"></span>
       <button type="button" class="ghost ai-only" id="pAi">Заполнить с Claude</button>
       <button id="psave">Добавить</button><button type="button" class="ghost" id="pcancel" hidden>Отмена</button>
@@ -352,19 +382,31 @@ dt{color:var(--mut)}dd{margin:0;font-variant-numeric:tabular-nums}
 
 <section data-view="weight" hidden>
   <form id="wform" class="wform card" autocomplete="off">
-    <div class="seg" id="wSeg" role="group" aria-label="Кто взвешивается"></div>
     <label>Дата<input id="wd" type="date"></label>
     <label>Вес, кг<input id="wk" inputmode="decimal" placeholder="89,4"></label>
     <label>Талия, см<input id="ww" inputmode="decimal" placeholder="необяз."></label>
     <button>Записать</button>
   </form>
   <div id="charts" class="charts"></div>
-  <div class="scroll"><table><thead><tr><th>Дата</th><th>Кто</th><th class="n">Вес, кг</th><th class="n">Изменение</th><th class="n">Талия, см</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Дата</th><th class="n">Вес, кг</th><th class="n">Изменение</th><th class="n">Талия, см</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
+</section>
+
+<section data-view="friends" hidden>
+  <section class="card">
+    <h2>Подписки</h2>
+    <p class="sub">Подпишитесь на друга по почте, с которой он зарегистрирован. Когда он примет запрос, здесь появятся его дневник за сегодня, вода и тренировки, а в «Битве недели» вы будете соревноваться. Ваш дневник он не увидит, пока сам не подпишется и вы не примете его запрос.</p>
+    <form id="fform" class="fform" autocomplete="off"><label>Почта друга<input id="femail" type="email" inputmode="email" placeholder="name@example.com"></label><button id="fbtn">Отправить запрос</button></form>
+    <p class="sub" id="fmsg" role="status" style="margin:8px 0 0"></p>
+  </section>
+  <div id="freq"></div>
+  <div id="fbattle"></div>
+  <div id="fpeople" class="people"></div>
+  <div id="flists"></div>
 </section>
 </main>
 </div>
 <nav class="bnav" aria-label="Разделы" hidden>
-  <a href="#diary" data-tab="diary">Дневник</a><a href="#stats" data-tab="stats">Стата</a><a href="#products" data-tab="products">Еда</a><a href="#plan" data-tab="plan">План</a><a href="#weight" data-tab="weight">Вес</a>
+  <a href="#diary" data-tab="diary">Дневник</a><a href="#stats" data-tab="stats">Стата</a><a href="#products" data-tab="products">Еда</a><a href="#plan" data-tab="plan">План</a><a href="#weight" data-tab="weight">Вес</a><a href="#friends" data-tab="friends">Друзья<b class="cnt" hidden></b></a>
 </nav>
 <div id="toast" class="toast" hidden role="status"></div>
 <canvas id="fx" hidden></canvas>
@@ -395,19 +437,18 @@ const hash=s=>[...s].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7);
 const MEALS=['Завтрак','Обед','Ужин','Перекус'];
 const CATS=['Мясо и рыба','Молочное и яйца','Крупы и хлеб','Овощи и фрукты','Жиры и орехи','Мои блюда','Другое'];
 const ACTS=[[1.2,'Сидячий, без тренировок'],[1.375,'Низкая + зал 2–3 раза в неделю'],[1.55,'Средняя, 3–5 тренировок'],[1.725,'Высокая, тренировки почти каждый день']];
-const WHO=['he','she'];
-const other=w=>w==='he'?'she':'he';
 const FUN=[[105,['банан','банана','бананов']],[30,['пельмень','пельменя','пельменей']],[80,['яблоко','яблока','яблок']],[150,['сырок','сырка','сырков']],[280,['кусок пиццы','куска пиццы','кусков пиццы']],[550,['шаверма','шавермы','шаверм']]];
 const COACH=['Белок сам себя не съест.','Вода — лучший перекус.','Дефицит любит постоянство, а не подвиги.','Взвешивай, а не угадывай.','В день ног углеводы лучше до тренировки.','Сорвался — не страшно. Следующий приём пищи просто по плану.','Спи 7–8 часов: недосып добавляет голода.','Овощи объёмные и почти ничего не стоят по калориям.','Прогресс — это тренд, а не одно взвешивание.','Сладкое можно. В рамках плана.','Соус тоже еда. Его тоже записываем.','Голод вечером? Добавь белка в обед.'];
 const CHEERS=['Красава, так держать!','Горжусь тобой','Не сдавайся, ты справишься','Пошли в зал!','Попей воды','Белок добирай!','Ты сегодня огонь'];
 
 const hr=new Date().getHours();
-const S={db:null,ai:null,dict:null,dl:null,profiles:{},products:[],logs:[],old:[],dwin:{},dold:{},dlocal:{},weights:[],cheers:[],T:{he:{},she:{}},
-  date:TODAY(),me:ls.get('me',null),mode:'product',unit:'g',meal:hr<11?'Завтрак':hr<16?'Обед':hr<18?'Перекус':'Ужин',
+const S={db:null,ai:null,dict:null,dl:null,profiles:{},products:[],logs:[],old:[],dwin:{},dold:{},dlocal:{},weights:[],cheers:[],T:{},F:{following:[],followers:[],requests:[]},
+  date:TODAY(),me:null,email:'',mode:'product',unit:'g',meal:hr<11?'Завтрак':hr<16?'Обед':hr<18?'Перекус':'Ужин',
   pick:null,editP:null,editing:null,cheerOpen:null,rev:{},pq:'',pcat:'',planBuilt:false,aiItems:[],aiImg:null,recipe:[{n:'',g:''}],editR:null,listening:false};
-if(!WHO.includes(S.me))S.me=null;
-S.who=S.me||'he';S.wwho=S.who;
-const nm=w=>S.profiles[w]?.name||(w==='he'?'Он':'Она');
+S.who=null;S.wwho=null;
+const fInfo=w=>S.F.following.find(f=>f.id===w)||S.F.followers.find(f=>f.id===w)||S.F.requests.find(f=>f.id===w);
+const nm=w=>S.profiles[w]?.name||fInfo(w)?.name||fInfo(w)?.email?.split('@')[0]||(w===S.me?'Я':'Друг');
+const friendIds=()=>S.F.following.filter(f=>f.status==='accepted'&&f.id).map(f=>f.id);
 const sum=a=>a.reduce((t,e)=>({kcal:t.kcal+num(e.kcal),p:t.p+num(e.p),f:t.f+num(e.f),c:t.c+num(e.c)}),{kcal:0,p:0,f:0,c:0});
 const inWin=d=>d>=winStart;
 const logsOf=(w,d)=>(inWin(d)?S.logs:S.old).filter(e=>e.who===w&&e.date===d).sort((a,b)=>num(a.ts)-num(b.ts));
@@ -442,7 +483,7 @@ function forecast(w){const pts=wpts(w),pl=plan(w),goal=num(S.profiles[w]?.goal);
   const wk=rate||pl.loss;return {cur,goal,left,rate:wk,fromTrend:!!rate,eta:wk>0?addDays(TODAY(),Math.round(left/wk*7)):null}}
 
 /* ---------- derived stats ---------- */
-function rebuild(){const T={he:{},she:{}};for(const e of S.logs){if(!T[e.who])continue;const t=T[e.who][e.date]??={kcal:0,p:0,f:0,c:0,meals:new Set()};
+function rebuild(){const T={};for(const e of S.logs){if(!e.who)continue;const t=(T[e.who]??={})[e.date]??={kcal:0,p:0,f:0,c:0,meals:new Set()};
   t.kcal+=num(e.kcal);t.p+=num(e.p);t.f+=num(e.f);t.c+=num(e.c);t.meals.add(e.meal)}S.T=T}
 function status(w,d){const t=S.T[w]?.[d],pl=plan(w);if(!t||!pl)return null;const r=t.kcal/pl.kcal;return r>1.05?'over':r>=.8?'ok':'low'}
 function streak(w){let d=TODAY(),n=0;if(status(w,d)!=='ok')d=addDays(d,-1);while(d>=winStart&&status(w,d)==='ok'){n++;d=addDays(d,-1)}return n}
@@ -461,30 +502,24 @@ function achievements(w){const pl=plan(w),T=S.T[w]||{},dates=Object.keys(T);let 
 const plate=(lab,col,on)=>`<svg class="plate" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" style="fill:var(--${on?col:'line'})"/><circle class="rim" cx="32" cy="32" r="23"/><text x="32" y="${lab.length>2?37:39}" text-anchor="middle" style="font:700 ${lab.length>2?15:21}px var(--display);fill:${on?(col==='f'?'#16171a':col==='ink'?'var(--bg)':'#fff'):'var(--mut)'}">${esc(lab)}</text></svg>`;
 
 /* ---------- routing ---------- */
-const TABS=['diary','stats','products','plan','weight'];
+const TABS=['diary','stats','products','plan','weight','friends'];
 function route(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'diary';
   document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==t);
   document.querySelectorAll('[data-tab]').forEach(a=>a.dataset.tab===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(t==='weight')requestAnimationFrame(drawCharts);if(t==='stats')renderStats()}
+  if(t==='weight')requestAnimationFrame(drawCharts);if(t==='stats')renderStats();if(t==='friends')renderFriends()}
 window.addEventListener('hashchange',route);
 
 /* ---------- segments ---------- */
 function renderSegs(){
-  $('#meSeg').innerHTML=WHO.map(w=>`<button type="button" data-me="${w}" aria-pressed="${S.me===w}">${esc(nm(w))}</button>`).join('');
-  $('#whoSeg').innerHTML=WHO.map(w=>`<button type="button" data-who="${w}" aria-pressed="${S.who===w}">${esc(nm(w))}</button>`).join('');
-  $('#wSeg').innerHTML=WHO.map(w=>`<button type="button" data-wwho="${w}" aria-pressed="${S.wwho===w}">${esc(nm(w))}</button>`).join('');
   document.querySelectorAll('#modeSeg [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
   document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==S.mode)}
-$('#meSeg').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;S.me=b.dataset.me;S.who=S.me;S.wwho=S.me;ls.set('me',S.me);renderSegs();renderDiary();renderChips();showCheers()});
-$('#whoSeg').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b){S.who=b.dataset.who;renderSegs();renderChips()}});
-$('#wSeg').addEventListener('click',e=>{const b=e.target.closest('[data-wwho]');if(b){S.wwho=b.dataset.wwho;renderSegs()}});
 $('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){S.mode=b.dataset.mode;renderSegs()}});
 
 /* ---------- diary ---------- */
 $('#meal').innerHTML=MEALS.map(m=>`<option${m===S.meal?' selected':''}>${m}</option>`).join('');
 function dateLabel(s){const t=TODAY(),pre=s===t?'Сегодня, ':s===addDays(t,-1)?'Вчера, ':'';
   return pre+parse(s).toLocaleDateString('ru-RU',pre?{day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'long'})}
-function coachLine(){if(!S.me)return 'Выберите вверху, кто вы: форма записи будет сразу открываться на вас.';
+function coachLine(){if(!S.me)return '';
   const g=hr<5?'Доброй ночи':hr<12?'Доброе утро':hr<18?'Добрый день':'Добрый вечер';return `${g}, ${nm(S.me)}. ${COACH[hash(TODAY()+S.me)%COACH.length]}`}
 function funLine(k,w){if(k<0){const kg=plan(w)?.kg||70,min=r0(-k/(kg/6));return `≈ ${min} ${plural(min,['минута','минуты','минут'])} бега, чтобы это отбить`}
   const opts=FUN.filter(f=>f[0]<=k);if(!opts.length)return 'почти всё, можно закрывать кухню';const s=hash(S.date+w);const a=opts[s%opts.length],b=opts[(s+3)%opts.length];
@@ -493,38 +528,45 @@ function suggestions(w,t,pl){const remP=pl.P-t.p,remK=pl.kcal-t.kcal;if(remP<15|
   const c=S.products.filter(p=>!p.items&&num(p.kcal)>0&&num(p.p)/num(p.kcal)>=.13).map(p=>{let g=Math.min(remP/num(p.p)*100,remK*.7/num(p.kcal)*100,300);g=Math.floor(g/10)*10;return {p,g,gain:num(p.p)*g/100}})
     .filter(x=>x.g>=40).sort((a,b)=>b.gain-a.gain).slice(0,3);if(!c.length)return'';
   return `<div class="sugg"><span class="sub">Не хватает ${r0(remP)} г белка. Можно добрать:</span><div class="chips">${c.map(x=>`<button type="button" class="chip" data-sugg="${w}|${esc(x.p.id)}|${x.g}">${esc(x.p.name)} <small>${x.g} г · +${r0(x.gain)} г Б · ${fmt(num(x.p.kcal)*x.g/100)} ккал</small></button>`).join('')}</div></div>`}
-const amt=e=>num(e.g)>0?(e.qty?`${f1(e.qty)} ${esc(e.unit)} · ${fmt(e.g)} г`:`${fmt(e.g)} г`):'без веса';
-function entry(e){if(S.editing===e.id)return `<li class="ed"><span>${esc(e.name)}</span><span class="edw"><input id="edG" inputmode="decimal" value="${esc(e.qty?f1(e.qty):r0(num(e.g)))}" aria-label="Новое количество"><small>${e.qty?esc(e.unit):'г'}</small></span><span class="edb"><button type="button" data-esave="${esc(e.id)}">Сохранить</button><button type="button" class="ghost" data-ecancel="1">Отмена</button></span></li>`;
-  return `<li><button type="button" class="en" data-edit="${esc(e.id)}"${num(e.g)>0?' title="Изменить вес"':' disabled'}>${esc(e.name)} <small class="num">${amt(e)}</small></button><span class="num">${fmt(e.kcal)}</span><button type="button" class="x" data-del="${esc(e.id)}" aria-label="Удалить запись">×</button><small class="em num">Б ${f1(e.p)} · Ж ${f1(e.f)} · У ${f1(e.c)}</small></li>`}
-function personCard(w){
-  const pl=plan(w),items=logsOf(w,S.date),t=sum(items),dy=dayOf(w,S.date);
-  if(!pl)return `<section class="card"><h2>${esc(nm(w))}</h2><p class="sub">Профиль ещё не заполнен. Откройте вкладку «План».</p></section>`;
+const unitOf=e=>{if(e.who===S.me&&e.pid){const p=S.products.find(x=>x.id===e.pid);if(p&&num(p.ug)>0)return p.u||'шт'}return e.unit||'шт'};
+const amt=e=>num(e.g)>0?(e.qty?`${f1(e.qty)} ${esc(unitOf(e))} · ${fmt(e.g)} г`:`${fmt(e.g)} г`):'без веса';
+function entry(e,ro){const mac=`<small class="em num">Б ${f1(e.p)} · Ж ${f1(e.f)} · У ${f1(e.c)}</small>`;
+  if(ro)return `<li class="rl"><span>${esc(e.name)} <small class="num">${amt(e)}</small></span><span class="num">${fmt(e.kcal)}</span>${mac}</li>`;
+  if(S.editing===e.id)return `<li class="ed"><span>${esc(e.name)}</span><span class="edw">${num(e.g)>0?`<input id="edG" inputmode="decimal" value="${esc(e.qty?f1(e.qty):r0(num(e.g)))}" aria-label="Новое количество"><small>${e.qty?esc(unitOf(e)):'г'}</small>`:''}<select id="edM" aria-label="Приём пищи">${MEALS.map(m=>`<option${m===e.meal?' selected':''}>${m}</option>`).join('')}</select></span><span class="edb"><button type="button" data-esave="${esc(e.id)}">Сохранить</button><button type="button" class="ghost" data-ecancel="1">Отмена</button></span></li>`;
+  return `<li class="dr" data-id="${esc(e.id)}"><span class="grip" aria-hidden="true" title="Потяните, чтобы перенести в другой приём пищи">⠿</span><button type="button" class="en" data-edit="${esc(e.id)}" title="${num(e.g)>0?'Изменить вес или приём пищи':'Перенести в другой приём пищи'}">${esc(e.name)} <small class="num">${amt(e)}</small></button><span class="num">${fmt(e.kcal)}</span><button type="button" class="x" data-del="${esc(e.id)}" aria-label="Удалить запись">×</button>${mac}</li>`}
+function personCard(w,ro=false){
+  const date=ro?TODAY():S.date,pl=plan(w),items=logsOf(w,date),t=sum(items),dy=dayOf(w,date);
+  if(!pl)return `<section class="card${ro?' ro':''}"><h2>${esc(nm(w))}</h2><p class="sub">${ro?'Профиль ещё не заполнен, поэтому плана пока нет.':'Профиль ещё не заполнен. <a href="#plan">Откройте вкладку «План»</a>: укажите рост, вес и возраст, и появится норма на день.'}</p></section>`;
   const left=pl.kcal-t.kcal,over=left<0,st=streak(w),wg=waterGoal(w),wn=num(dy.water);
-  const lastCheer=S.cheers.find(c=>c.to===w&&num(c.ts)>Date.now()-3*864e5);
+  const lastCheer=!ro&&S.cheers.find(c=>c.to===w&&c.from!==w&&num(c.ts)>Date.now()-3*864e5);
   const mac=[['p','Белки',t.p,pl.P],['f','Жиры',t.f,pl.F],['c','Углеводы',t.c,pl.C]].map(([k,l,v,g])=>
     `<span><b class="disc" style="color:var(--${k})"></b>${l}</span><span class="bar"><i style="width:${Math.min(100,g?v/g*100:0)}%;background:var(--${k})"></i></span><span class="num">${r0(v)} / ${g} г</span>`).join('');
-  const glasses=Array.from({length:Math.max(wg,wn)},(_,i)=>`<button type="button" class="glass${i<wn?' on':''}" data-water="${w}|${i+1}" aria-label="Стакан ${i+1}"></button>`).join('')+`<button type="button" class="glass plus" data-water="${w}|${wn+1}" aria-label="Ещё стакан">+</button>`;
-  const groups=MEALS.map(m=>{const es=items.filter(e=>e.meal===m);if(!es.length)return'';return `<div class="meal"><h3>${m}<span class="num">${fmt(sum(es).kcal)} ккал</span></h3><ul>${es.map(entry).join('')}</ul></div>`}).join('');
-  const y=addDays(S.date,-1),yItems=logsOf(w,y);const copies=MEALS.filter(m=>!items.some(e=>e.meal===m)&&yItems.some(e=>e.meal===m))
-    .map(m=>`<button type="button" class="chip" data-copy="${w}|${m}">Как вчера: ${m.toLowerCase()} <small>${fmt(sum(yItems.filter(e=>e.meal===m)).kcal)} ккал</small></button>`).join('');
-  const wk=(()=>{const d=S.T[w]||{},ds=[];for(let i=0;i<7;i++){const k=addDays(TODAY(),-i);if(d[k])ds.push(d[k].kcal)}if(!ds.length)return'';const avg=ds.reduce((a,b)=>a+b,0)/ds.length;
+  const glasses=ro?Array.from({length:Math.max(wg,wn)},(_,i)=>`<span class="glass${i<wn?' on':''}"></span>`).join('')
+    :Array.from({length:Math.max(wg,wn)},(_,i)=>`<button type="button" class="glass${i<wn?' on':''}" data-water="${w}|${i+1}" aria-label="Стакан ${i+1}"></button>`).join('')+`<button type="button" class="glass plus" data-water="${w}|${wn+1}" aria-label="Ещё стакан">+</button>`;
+  const groups=MEALS.map(m=>{const es=items.filter(e=>e.meal===m);if(ro&&!es.length)return'';
+    return `<div class="meal${es.length?'':' empty'}" data-meal="${m}"><h3>${m}<span class="num">${es.length?fmt(sum(es).kcal)+' ккал':'перетащите сюда'}</span></h3><ul>${es.map(e=>entry(e,ro)).join('')}</ul></div>`}).join('');
+  let copies='';if(!ro){const y=addDays(S.date,-1),yItems=logsOf(w,y);copies=MEALS.filter(m=>!items.some(e=>e.meal===m)&&yItems.some(e=>e.meal===m))
+    .map(m=>`<button type="button" class="chip" data-copy="${w}|${m}">Как вчера: ${m.toLowerCase()} <small>${fmt(sum(yItems.filter(e=>e.meal===m)).kcal)} ккал</small></button>`).join('')}
+  const wk=ro?'':(()=>{const d=S.T[w]||{},ds=[];for(let i=0;i<7;i++){const k=addDays(TODAY(),-i);if(d[k])ds.push(d[k].kcal)}if(!ds.length)return'';const avg=ds.reduce((a,b)=>a+b,0)/ds.length;
     return `<div class="sub">7 дней: в среднем <b class="num">${fmt(avg)} ккал</b> за ${ds.length} ${plural(ds.length,['день','дня','дней'])} с записями, ${avg>pl.kcal*1.05?'на '+fmt(avg-pl.kcal)+' выше плана':'в пределах плана'}.</div>`})();
-  const rk=w+S.date;
-  return `<section class="card"><div class="who"><h2>${esc(nm(w))}</h2><div class="pills">${st?`<span class="pill hot">серия ${st} ${plural(st,['день','дня','дней'])}</span>`:''}<button type="button" class="pill" data-gym="${w}" aria-pressed="${!!dy.gym}">${dy.gym?'Был(а) в зале':'Зал сегодня?'}</button></div></div>
+  const rk=w+date;
+  const was=S.profiles[w]?.sex==='f'?'Была в зале':'Был в зале';
+  const gym=ro?(dy.gym?`<span class="pill">${was}</span>`:''):`<button type="button" class="pill" data-gym="${w}" aria-pressed="${!!dy.gym}">${dy.gym?was:'Зал сегодня?'}</button>`;
+  const foot=ro?`<div class="foot"><div class="chips"><button type="button" class="chip" data-cheer="${w}" aria-pressed="${S.cheerOpen===w}">Подбодрить</button></div>${S.cheerOpen===w?`<div class="chips">${CHEERS.map((c,i)=>`<button type="button" class="chip" data-send="${w}|${i}">${c}</button>`).join('')}</div>`:''}</div>`
+    :`<div class="foot">${wk}<div class="chips"><button type="button" class="chip ai-only" data-rev="${w}">Разбор дня от Claude</button></div>${S.rev[rk]?`<div class="rev" id="rev-${w}">${esc(S.rev[rk])}</div>`:''}</div>`;
+  return `<section class="card${ro?' ro':''}"><div class="who"><h2>${esc(nm(w))}${ro?' <span class="sub">сегодня</span>':''}</h2><div class="pills">${st?`<span class="pill hot">серия ${st} ${plural(st,['день','дня','дней'])}</span>`:''}${gym}</div></div>
     ${lastCheer?`<div class="cheer">${esc(nm(lastCheer.from))}: <b>«${esc(lastCheer.text)}»</b></div>`:''}
     <div class="hero"><div><div class="big ${over?'over':''}">${over?'+'+fmt(-left):fmt(left)}</div><div class="sub">${over?'ккал сверх плана':'ккал осталось'} из <span class="num">${fmt(pl.kcal)}</span></div></div><div class="sub fun">${funLine(left,w)}</div></div>
     <div class="meter"><i style="width:${Math.min(100,pl.kcal?t.kcal/pl.kcal*100:0)}%${over?';background:var(--over)':''}"></i></div>
     <div class="mac">${mac}</div>
     <div class="water"><span class="sub">Вода</span><div class="glasses">${glasses}</div><span class="sub num">${f1(wn*.25)} / ${f1(wg*.25)} л</span></div>
-    ${S.date===TODAY()?suggestions(w,t,pl):''}
-    ${groups||'<p class="emptyl">За этот день записей нет. Добавьте первый приём пищи формой выше.</p>'}
+    ${!ro&&S.date===TODAY()?suggestions(w,t,pl):''}
+    ${items.length?groups:`<p class="emptyl">${ro?'Сегодня записей пока нет.':'За этот день записей нет. Добавьте первый приём пищи формой выше.'}</p>`}
     ${copies?`<div class="chips copy">${copies}</div>`:''}
-    <div class="foot">${wk}<div class="chips"><button type="button" class="chip ai-only" data-rev="${w}">Разбор дня от Claude</button>${S.me!==w?`<button type="button" class="chip" data-cheer="${w}" aria-pressed="${S.cheerOpen===w}">Подбодрить</button>`:''}</div>
-    ${S.cheerOpen===w?`<div class="chips">${CHEERS.map((c,i)=>`<button type="button" class="chip" data-send="${w}|${i}">${c}</button>`).join('')}</div>`:''}
-    ${S.rev[rk]?`<div class="rev" id="rev-${w}">${esc(S.rev[rk])}</div>`:''}</div></section>`}
-function renderDiary(){const a=document.activeElement,keep=a&&a.id==='edG'?a.value:null;
+    ${foot}</section>`}
+function renderDiary(){if(drag?.on){S.dirtyDiary=true;return}const a=document.activeElement,keep=a&&a.id==='edG'?a.value:null;
   $('#coach').textContent=coachLine();$('#dlabel').textContent=dateLabel(S.date);$('#dpick').value=S.date;
-  $('#people').innerHTML=WHO.map(personCard).join('');
+  $('#people').innerHTML=S.me?personCard(S.me):'';
   if(keep!==null&&$('#edG')){$('#edG').value=keep;$('#edG').focus()}}
 async function addEntries(w,meal,list,date=S.date){if(!needDb()||!list.length)return false;const pl=plan(w),before=sum(logsOf(w,date));
   try{for(const e of list)await S.db.collection('log').add({who:w,date,meal,...e,ts:Date.now()})}catch(err){dbErr(err);return false}
@@ -538,20 +580,40 @@ $('#people').addEventListener('click',async e=>{const b=e.target.closest('button
     try{await S.db.doc('log/'+d.del).delete();if(en)toast(`Удалено: ${en.name}`,'Вернуть',()=>S.db.doc('log/'+en.id).set(clean(en)).catch(dbErr))}catch(err){dbErr(err);b.disabled=false}return}
   if(d.edit){S.editing=d.edit;renderDiary();$('#edG')?.select();return}
   if(d.ecancel){S.editing=null;renderDiary();return}
-  if(d.esave){const en=[...S.logs,...S.old].find(x=>x.id===d.esave),v=num($('#edG')?.value);if(!en||!(v>0)||!needDb())return;
-    const g=en.qty?v*num(en.g)/num(en.qty):v,k=g/num(en.g);const patch={g:r0(g),kcal:r0(num(en.kcal)*k),p:r1(num(en.p)*k),f:r1(num(en.f)*k),c:r1(num(en.c)*k)};if(en.qty)patch.qty=v;
-    S.editing=null;try{await S.db.doc('log/'+en.id).update(patch)}catch(err){dbErr(err)}renderDiary();return}
+  if(d.esave){const en=[...S.logs,...S.old].find(x=>x.id===d.esave);if(!en||!needDb())return;const patch={},m=$('#edM')?.value;
+    if(num(en.g)>0){const v=num($('#edG')?.value);if(!(v>0)){$('#edG')?.focus();return}
+      const g=en.qty?v*num(en.g)/num(en.qty):v,k=g/num(en.g);Object.assign(patch,{g:r0(g),kcal:r0(num(en.kcal)*k),p:r1(num(en.p)*k),f:r1(num(en.f)*k),c:r1(num(en.c)*k)});if(en.qty)patch.qty=v}
+    if(m&&MEALS.includes(m)&&m!==en.meal)patch.meal=m;
+    S.editing=null;if(Object.keys(patch).length)try{await S.db.doc('log/'+en.id).update(patch);if(patch.meal)toast(`Перенесено в «${patch.meal.toLowerCase()}»`)}catch(err){dbErr(err)}renderDiary();return}
   if(d.water){const [w,n]=d.water.split('|');const cur=num(dayOf(w,S.date).water);let v=+n;if(v===cur&&v<=Math.max(waterGoal(w),cur))v=cur-1;
     setDay(w,S.date,{water:Math.max(0,v)});if(cur<waterGoal(w)&&v>=waterGoal(w))toast(`${nm(w)}: норма воды выполнена`);return}
   if(d.gym){const on=!dayOf(d.gym,S.date).gym;setDay(d.gym,S.date,{gym:on});if(on)toast(['Записал тренировку. Мощь!','Зал засчитан. Так держать!','Ещё одна тренировка в копилку'][hash(S.date)%3]);return}
   if(d.copy){const [w,m]=d.copy.split('|');const list=logsOf(w,addDays(S.date,-1)).filter(x=>x.meal===m).map(x=>{const o=clean(x);delete o.who;delete o.date;delete o.meal;delete o.ts;return o});
     b.disabled=true;await addEntries(w,m,list);return}
   if(d.sugg){const [w,id,g]=d.sugg.split('|');const p=S.products.find(x=>x.id===id);if(!p)return;S.who=w;S.mode='product';renderSegs();choose(p,{g:+g});window.scrollTo({top:0,behavior:'smooth'});return}
-  if(d.cheer){S.cheerOpen=S.cheerOpen===d.cheer?null:d.cheer;renderDiary();return}
-  if(d.send){const [w,i]=d.send.split('|');if(!needDb())return;S.cheerOpen=null;
-    try{await S.db.collection('cheers').add({to:w,from:other(w),text:CHEERS[+i],ts:Date.now()});toast(`Отправлено для ${nm(w)}`)}catch(err){dbErr(err)}renderDiary();return}
   if(d.rev)review(d.rev)});
-$('#people').addEventListener('keydown',e=>{if(e.target.id==='edG'&&e.key==='Enter'){e.preventDefault();$('[data-esave]')?.click()}if(e.target.id==='edG'&&e.key==='Escape'){S.editing=null;renderDiary()}});
+$('#people').addEventListener('keydown',e=>{if(e.target.id==='edG'&&e.key==='Enter'){e.preventDefault();$('[data-esave]')?.click()}if((e.target.id==='edG'||e.target.id==='edM')&&e.key==='Escape'){S.editing=null;renderDiary()}});
+/* drag entries between meals: mouse and touch */
+let drag=null;
+$('#people').addEventListener('pointerdown',e=>{const h=e.target.closest('.grip');if(!h||(e.pointerType==='mouse'&&e.button!==0))return;const li=h.closest('li[data-id]');if(!li)return;
+  e.preventDefault();drag={id:li.dataset.id,li,x:e.clientX,y:e.clientY,on:false,pid:e.pointerId,ghost:null,over:null};try{h.setPointerCapture(e.pointerId)}catch(_){}});
+$('#people').addEventListener('pointermove',e=>{const d=drag;if(!d||e.pointerId!==d.pid)return;
+  if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;d.on=true;const r=d.li.getBoundingClientRect();
+    const g=d.ghost=d.li.cloneNode(true);g.className='ghost-li';g.style.width=r.width+'px';document.body.append(g);d.dx=d.x-r.left;d.dy=d.y-r.top;
+    d.li.classList.add('dragsrc');$('#people').classList.add('dragging');document.body.classList.add('nosel')}
+  e.preventDefault();d.ghost.style.transform=`translate(${e.clientX-d.dx}px,${e.clientY-d.dy}px)`;
+  const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#people .meal[data-meal]')||null;
+  if(d.over!==el){d.over?.classList.remove('drop');el?.classList.add('drop');d.over=el}
+  if(e.clientY<70)scrollBy(0,-14);else if(e.clientY>innerHeight-110)scrollBy(0,14)});
+async function endDrag(e){const d=drag;if(!d||e.pointerId!==d.pid)return;drag=null;
+  d.ghost?.remove();d.li.classList.remove('dragsrc');$('#people').classList.remove('dragging');document.body.classList.remove('nosel');d.over?.classList.remove('drop');
+  const m=e.type==='pointerup'&&d.on?d.over?.dataset.meal:null,en=m?[...S.logs,...S.old].find(x=>x.id===d.id):null;
+  const dirty=S.dirtyDiary;S.dirtyDiary=false;
+  if(!en||en.meal===m||!needDb()){if(dirty)renderDiary();return}
+  const was=en.meal;en.meal=m;renderDiary();
+  try{await S.db.doc('log/'+en.id).update({meal:m});toast(`${en.name}: теперь в «${m.toLowerCase()}»`,'Вернуть',()=>S.db.doc('log/'+en.id).update({meal:was}).catch(dbErr))}
+  catch(err){en.meal=was;renderDiary();dbErr(err)}}
+$('#people').addEventListener('pointerup',endDrag);$('#people').addEventListener('pointercancel',endDrag);
 const dayT={};
 function setDay(w,date,patch){if(!needDb())return;const k=w+'_'+date;S.dlocal[k]={...(S.dlocal[k]||{}),...patch};renderDiary();clearTimeout(dayT[k]);
   dayT[k]=setTimeout(async()=>{const data={...dayOf(w,date),who:w,date};delete data.id;try{await S.db.doc('days/'+k).set(data)}catch(err){dbErr(err)}delete S.dlocal[k]},450)}
@@ -644,12 +706,8 @@ ${es.map(e=>`- ${e.meal}: ${e.name}, ${r0(num(e.g))} г, ${r0(num(e.kcal))} кк
   try{await S.ai(prompt,{modelTier:'quick',cache:false,onText:({text})=>{S.rev[rk]=text;const o=$('#rev-'+w);if(o)o.textContent=text}})}catch(e){S.rev[rk]=e?.text||aiErr(e)||'Остановлено.'}renderDiary()}
 
 /* ---------- stats ---------- */
-function renderStats(){if($('[data-view=stats]').hidden)return;const box=$('#stats');if(!WHO.some(w=>plan(w))){box.innerHTML='<section class="card span"><h2>Пока пусто</h2><p class="sub">Заполните профили во вкладке «План» и добавьте первые записи.</p></section>';return}
-  const sc=WHO.map(weekScore),mx=Math.max(1,...sc),lead=sc[0]===sc[1]?'Пока ничья':`Лидирует ${nm(sc[0]>sc[1]?'he':'she')}`;
-  let html=`<section class="card span"><div class="who"><h2>Битва недели</h2><span class="sub">${lead}, с понедельника</span></div>
-    <div class="battle">${WHO.map((w,i)=>`<div class="brow"><b>${esc(nm(w))}</b><span class="bar"><i style="width:${sc[i]/mx*100}%;background:var(--${i?'p':'c'})"></i></span><span class="num" style="font:700 22px var(--display)">${sc[i]}</span></div>`).join('')}</div>
-    <p class="sub" style="margin:10px 0 0">Очки за каждый день: +2 калории в плане, +1 норма белка, +1 тренировка, +1 норма воды.</p></section>`;
-  html+=WHO.map(w=>{const pl=plan(w);if(!pl)return `<section class="card"><h2>${esc(nm(w))}</h2><p class="sub">Нет профиля.</p></section>`;
+function renderStats(){if($('[data-view=stats]').hidden)return;const box=$('#stats');if(!S.me||!plan(S.me)){box.innerHTML='<section class="card span"><h2>Пока пусто</h2><p class="sub">Заполните профиль во вкладке «План» и добавьте первые записи.</p></section>';return}
+  let html=[S.me].map(w=>{const pl=plan(w);
     const T=S.T[w]||{},ws=weekStart(TODAY());let eaten=0;for(let d=ws;d<=TODAY();d=addDays(d,1))eaten+=T[d]?.kcal||0;
     const budget=pl.kcal*7,daysLeft=7-Math.round((parse(TODAY())-parse(ws))/864e5),leftB=budget-eaten;
     const perDay=daysLeft>0?(leftB)/daysLeft:0;
@@ -659,7 +717,7 @@ function renderStats(){if($('[data-view=stats]').hidden)return;const box=$('#sta
     const bars=days.map(d=>{const k=T[d]?.kcal||0;return `<i class="${status(w,d)||''}" style="height:${Math.min(100,k/top*100)}%" title="${dShort(d)}: ${fmt(k)} ккал"></i>`}).join('');
     let sp=0,sf=0,scb=0,n=0;for(let i=0;i<7;i++){const t=T[addDays(TODAY(),-i)];if(t){sp+=t.p;sf+=t.f;scb+=t.c;n++}}const kc=sp*4+sf*9+scb*4||1;
     const ach=achievements(w),got=ach.filter(a=>a[2]).length;
-    return `<section class="card"><h2>${esc(nm(w))}</h2>
+    return `<section class="card span"><h2>${esc(nm(w))}</h2>
       <div class="statrow"><div class="stat sub"><b>${streak(w)}</b>дней подряд в плане</div><div class="stat sub"><b>${bestStreak(w)}</b>лучшая серия</div><div class="stat sub"><b>${dayDocs(w).filter(x=>x.gym&&x.date>=ws).length}</b>тренировок на неделе</div></div>
       <h3>Бюджет недели</h3><p class="sub" style="margin:4px 0 0">Неделя: <b class="num">${fmt(budget)}</b> ккал, съедено <b class="num">${fmt(eaten)}</b>. ${leftB>=0?`Осталось <b class="num">${fmt(leftB)}</b>, это ≈ <b class="num">${fmt(perDay)}</b> в день до воскресенья${perDay>pl.kcal*1.05?': можно позволить себе чуть больше':''}.`:`Перебор на <b class="num">${fmt(-leftB)}</b> ккал, до воскресенья держитесь ближе к ${fmt(Math.max(pl.min,pl.kcal+leftB/Math.max(1,daysLeft-1)))} в день.`}</p>
       <h3 style="margin-top:16px">Последние 5 недель</h3><div class="heat">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span>${x}</span>`).join('')}${cells.join('')}</div>
@@ -674,8 +732,8 @@ function renderStats(){if($('[data-view=stats]').hidden)return;const box=$('#sta
   box.innerHTML=html;$('#exp').hidden=false}
 $('#stats').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.go){location.hash='#diary';go(b.dataset.go);return}
-  if(b.id==='csv'){const rows=[['Дата','Кто','Приём пищи','Продукт','Граммы','Ккал','Белки','Жиры','Углеводы'],...[...S.logs].sort((a,c)=>a.date<c.date?-1:a.date>c.date?1:num(a.ts)-num(c.ts))
-      .map(x=>[x.date,nm(x.who),x.meal,x.name,r0(num(x.g)),r0(num(x.kcal)),f1(x.p),f1(x.f),f1(x.c)])];
+  if(b.id==='csv'){const rows=[['Дата','Приём пищи','Продукт','Граммы','Ккал','Белки','Жиры','Углеводы'],...S.logs.filter(x=>x.who===S.me).sort((a,c)=>a.date<c.date?-1:a.date>c.date?1:num(a.ts)-num(c.ts))
+      .map(x=>[x.date,x.meal,x.name,r0(num(x.g)),r0(num(x.kcal)),f1(x.p),f1(x.f),f1(x.c)])];
     const csv='﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n');
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='dnevnik-pitaniya.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}});
 
@@ -702,7 +760,7 @@ $('#ptb').addEventListener('click',async e=>{const b=e.target.closest('button');
     if(!needDb())return;try{await S.db.doc('products/'+id).delete();toast(`Удалено: ${p.name}`,'Вернуть',()=>S.db.doc('products/'+p.id).set(clean(p)).catch(dbErr))}catch(err){dbErr(err)}}});
 $('#pform').addEventListener('submit',async e=>{e.preventDefault();const name=$('#pn').value.trim();if(!name){$('#pn').focus();return}if(!needDb())return;
   const data={name,cat:$('#pc').value,kcal:num($('#pk').value),p:num($('#pp').value),f:num($('#pf').value),c:num($('#pcb').value),fav:$('#pfav').checked};
-  const ug=num($('#pug').value);if(ug>0){data.ug=ug;data.u=$('#pu').value.trim()||'шт'}
+  const ug=num($('#pug').value);if(ug>0){const u=$('#pu').value.trim();data.ug=ug;data.u=!u||/^[\d.,\s]+$/.test(u)?'шт':u.slice(0,20)}
   try{if(S.editP)await S.db.doc('products/'+S.editP).set(data);else await S.db.collection('products').add(data);toast(S.editP?'Сохранено':'Продукт добавлен');resetPForm();note('')}catch(err){dbErr(err)}});
 $('#pAi').onclick=async()=>{const name=$('#pn').value.trim();if(!name){$('#pn').focus();return}if(!S.ai)return;const b=$('#pAi');b.disabled=true;b.textContent='Claude ищет…';
   try{const r=await S.ai.json(`Дай типичную пищевую ценность на 100 г продукта «${name.slice(0,120)}», как на упаковках в России. Если продукт обычно взвешивают сухим (крупы, макароны), давай для сухого. Ответь только JSON: {"kcal":число,"p":число,"f":число,"c":число,"cat":"одна из: ${CATS.filter(c=>c!=='Мои блюда').join(', ')}","u":"шт", "ломтик", "ст. л." или null,"ug":вес одной порции в граммах или null}`,{modelTier:'quick'});
@@ -727,20 +785,20 @@ $('#rsave').onclick=async()=>{const name=$('#rn').value.trim(),{items,miss,t,y}=
 
 /* ---------- plan ---------- */
 const FIELDS=['name','sex','age','height','weight','goal','act','deficit','pkg','fkg'];
-function planForm(w){const f=(k,l)=>`<label>${l}<input id="${w}-${k}" data-w="${w}" data-k="${k}" inputmode="decimal"></label>`;
-  return `<section class="card"><h2 id="${w}-title"></h2><div class="pgrid">
-  <label class="wide">Имя<input id="${w}-name" data-w="${w}" data-k="name"></label>
-  <label>Пол<select id="${w}-sex" data-w="${w}" data-k="sex"><option value="m">Мужской</option><option value="f">Женский</option></select></label>
+function planForm(){const f=(k,l)=>`<label>${l}<input id="pf-${k}" data-k="${k}" inputmode="decimal"></label>`;
+  return `<section class="card"><h2>Мой профиль</h2><div class="pgrid">
+  <label class="wide">Имя<input id="pf-name" data-k="name"></label>
+  <label>Пол<select id="pf-sex" data-k="sex"><option value="m">Мужской</option><option value="f">Женский</option></select></label>
   ${f('age','Возраст')}${f('height','Рост, см')}
-  <label class="wide">Активность<select id="${w}-act" data-w="${w}" data-k="act">${ACTS.map(([v,l])=>`<option value="${v}">${l} (×${String(v).replace('.',',')})</option>`).join('')}</select></label>
+  <label class="wide">Активность<select id="pf-act" data-k="act">${ACTS.map(([v,l])=>`<option value="${v}">${l} (×${String(v).replace('.',',')})</option>`).join('')}</select></label>
   ${f('weight','Вес в профиле, кг')}${f('goal','Цель, кг')}${f('deficit','Дефицит, %')}${f('pkg','Белок, г на кг')}${f('fkg','Жиры, г на кг')}
-  </div><div class="pout" id="${w}-out"></div></section>`}
-function renderPlan(){const box=$('#plans');
-  if(!WHO.some(w=>S.profiles[w])){S.planBuilt=false;box.innerHTML=`<section class="card"><h2>Профилей пока нет</h2><p class="sub">Создайте два профиля и заполните рост, вес и возраст. План посчитается сразу.</p><button type="button" id="mk">Создать профили</button></section>`;return}
-  if(!S.planBuilt){box.innerHTML=WHO.map(planForm).join('');S.planBuilt=true}
-  WHO.forEach(w=>{const p=S.profiles[w]||{};$(`#${w}-title`).textContent=nm(w);
-    FIELDS.forEach(k=>{const el=$(`#${w}-${k}`);if(el&&el!==document.activeElement)el.value=p[k]===undefined||p[k]===''?'':k==='name'||k==='sex'||k==='act'?p[k]:String(p[k]).replace('.',',')});renderPlanOut(w)})}
-function renderPlanOut(w){const pl=plan(w),el=$(`#${w}-out`);if(!el)return;if(!pl){el.innerHTML='';return}
+  </div><div class="pout" id="pf-out"></div></section>`}
+function renderPlan(){const box=$('#plans'),w=S.me;if(!w)return;
+  if(!S.profiles[w]){S.planBuilt=false;box.innerHTML=`<section class="card"><h2>Давайте знакомиться</h2><p class="sub">Создайте профиль: дальше укажете рост, вес, возраст и активность, и план на день посчитается сразу. Менять можно в любой момент.</p><div class="chips"><button type="button" data-mk="m">Создать профиль: мужской</button><button type="button" data-mk="f">Создать профиль: женский</button></div></section>`;return}
+  if(!S.planBuilt){box.innerHTML=planForm();S.planBuilt=true}
+  const p=S.profiles[w];
+  FIELDS.forEach(k=>{const el=$(`#pf-${k}`);if(el&&el!==document.activeElement)el.value=p[k]===undefined||p[k]===''?'':k==='name'||k==='sex'||k==='act'?p[k]:String(p[k]).replace('.',',')});renderPlanOut(w)}
+function renderPlanOut(w){const pl=plan(w),el=$('#pf-out');if(!el)return;if(!pl){el.innerHTML='';return}
   const fc=forecast(w);const src=pl.lw?`${f1(pl.kg)} кг, взвешивание ${dShort(pl.lw.date)}`:`${f1(pl.kg)} кг, из профиля`;
   el.innerHTML=`<div class="tgt"><span class="big num">${fmt(pl.kcal)}</span><span class="sub">ккал в день</span></div>
   <div class="mrow"><span><b class="disc" style="color:var(--p)"></b>Б ${pl.P} г</span><span><b class="disc" style="color:var(--f)"></b>Ж ${pl.F} г</span><span><b class="disc" style="color:var(--c)"></b>У ${pl.C} г</span></div>
@@ -749,30 +807,31 @@ function renderPlanOut(w){const pl=plan(w),el=$(`#${w}-out`);if(!el)return;if(!p
   <dt>Вода</dt><dd>${f1(waterGoal(w)*.25)} л, ${waterGoal(w)} стаканов</dd><dt>Вес для расчёта</dt><dd>${src}</dd>
   ${fc?fc.done?`<dt>Цель</dt><dd>${f1(fc.goal)} кг достигнута. Поставьте новую!</dd>`:`<dt>Цель</dt><dd>${f1(fc.goal)} кг, осталось ${f1(fc.left)} кг${fc.eta?`, примерно к ${parse(fc.eta).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}`:''}</dd>`:'<dt>Цель</dt><dd>укажите в поле «Цель, кг»</dd>'}</dl>
   ${pl.kcal<pl.min?`<p class="warn">Меньше ${fmt(pl.min)} ккал держаться долго не стоит: уменьшите дефицит.</p>`:''}${pl.C<80?'<p class="warn">Углеводов меньше 80 г: тренировки могут даваться тяжело. Уменьшите белок, жиры или дефицит.</p>':''}`}
-const saveT={};
-$('#plans').addEventListener('input',e=>{const el=e.target;const {w,k}=el.dataset;if(!w)return;
+let saveT=0;
+$('#plans').addEventListener('input',e=>{const el=e.target,k=el.dataset.k,w=S.me;if(!k||!w)return;
   S.profiles[w]={...S.profiles[w],[k]:k==='name'||k==='sex'?el.value:k==='goal'&&!el.value.trim()?'':num(el.value)};
-  if(k==='name'){$(`#${w}-title`).textContent=nm(w);renderSegs()}renderPlanOut(w);renderDiary();
-  clearTimeout(saveT[w]);saveT[w]=setTimeout(async()=>{if(!needDb())return;try{await S.db.doc('profiles/'+w).set({...S.profiles[w]})}catch(err){dbErr(err)}},700)});
-$('#plans').addEventListener('click',async e=>{if(e.target.id!=='mk'||!needDb())return;const base={age:25,height:170,weight:70,act:1.375,deficit:15,pkg:1.8,fkg:0.9};
-  try{await S.db.doc('profiles/he').set({...base,name:'Он',sex:'m'});await S.db.doc('profiles/she').set({...base,name:'Она',sex:'f'})}catch(err){dbErr(err)}});
+  renderPlanOut(w);renderDiary();
+  clearTimeout(saveT);saveT=setTimeout(async()=>{if(!needDb())return;try{await S.db.doc('profiles/'+w).set({...S.profiles[w]})}catch(err){dbErr(err)}},700)});
+$('#plans').addEventListener('click',async e=>{const b=e.target.closest('[data-mk]');if(!b||!S.me||!needDb())return;const f=b.dataset.mk==='f';
+  const base={sex:f?'f':'m',age:25,height:f?165:178,weight:f?62:80,act:1.375,deficit:15,pkg:1.8,fkg:0.9,name:(S.email.split('@')[0]||'Я').slice(0,30)};
+  b.disabled=true;try{await S.db.doc('profiles/'+S.me).set(base);toast('Профиль создан. Поправьте рост, вес и возраст.')}catch(err){dbErr(err);b.disabled=false}});
 
 /* ---------- weight ---------- */
 $('#wd').value=TODAY();
 $('#wform').addEventListener('submit',async e=>{e.preventDefault();const kg=num($('#wk').value),d=$('#wd').value,waist=num($('#ww').value);
-  if(!(kg>20&&kg<400)){$('#wk').focus();return}if(!d||!needDb())return;const data={who:S.wwho,date:d,kg};if(waist>0)data.waist=waist;
-  const prev=wpts(S.wwho).filter(x=>x.date<d).pop();
-  try{await S.db.doc(`weights/${S.wwho}_${d}`).set(data);$('#wk').value='';$('#ww').value='';note('');
+  if(!(kg>20&&kg<400)){$('#wk').focus();return}if(!d||!needDb())return;const data={who:S.me,date:d,kg};if(waist>0)data.waist=waist;
+  const prev=wpts(S.me).filter(x=>x.date<d).pop();
+  try{await S.db.doc(`weights/${S.me}_${d}`).set(data);$('#wk').value='';$('#ww').value='';note('');
     toast(prev&&kg<num(prev.kg)?`Минус ${f1(num(prev.kg)-kg)} кг. Отлично!`:'Записано. Смотрите на тренд, а не на один день.')}catch(err){dbErr(err)}});
 function renderWeights(){
-  $('#charts').innerHTML=WHO.map(w=>{const pts=wpts(w),tr=trend(pts),ch=pts.length>1?tr[tr.length-1]-num(pts[0].kg):0,fc=forecast(w);
+  $('#charts').innerHTML=(S.me?[S.me]:[]).map(w=>{const pts=wpts(w),tr=trend(pts),ch=pts.length>1?tr[tr.length-1]-num(pts[0].kg):0,fc=forecast(w);
     return `<section class="card"><div class="who"><h2>${esc(nm(w))}</h2><span class="sub num">${pts.length>1?`тренд ${ch>0?'+':''}${f1(ch)} кг с ${dShort(pts[0].date)}`:pts.length?'одно взвешивание':''}</span></div>
     <div class="fig"><svg id="ch-${w}" role="img" aria-label="График веса: ${esc(nm(w))}"></svg></div>
     <p class="sub fc">${fc?fc.done?`Цель ${f1(fc.goal)} кг достигнута!`:`До цели ${f1(fc.goal)} кг осталось ${f1(fc.left)} кг. ${fc.eta?`При темпе ${f1(fc.rate)} кг в неделю ${fc.fromTrend?'(по вашему тренду)':'(по плану)'} — примерно к ${parse(fc.eta).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}.`:''}`:'Укажите цель во вкладке «План», и здесь появится прогноз.'} Жирная линия — сглаженный тренд, точки — взвешивания.</p></section>`}).join('');
-  const rows=[...S.weights].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+  const rows=S.weights.filter(x=>x.who===S.me).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   $('#wtb').innerHTML=rows.length?rows.slice(0,60).map(r=>{const prev=wpts(r.who).filter(x=>x.date<r.date).pop();const d=prev?num(r.kg)-num(prev.kg):null;
-    return `<tr><td class="num">${dShort(r.date)}</td><td>${esc(nm(r.who))}</td><td class="n">${f1(r.kg)}</td><td class="n">${d===null?'':(d>0?'+':'')+f1(d)}</td><td class="n">${num(r.waist)?f1(r.waist):''}</td><td class="act"><button type="button" class="ghost" data-wdel="${esc(r.id)}">Удалить</button></td></tr>`}).join('')
-    :'<tr><td colspan="6" class="sub">Взвешиваний пока нет. Записывайте вес утром, натощак, 2–3 раза в неделю.</td></tr>';
+    return `<tr><td class="num">${dShort(r.date)}</td><td class="n">${f1(r.kg)}</td><td class="n">${d===null?'':(d>0?'+':'')+f1(d)}</td><td class="n">${num(r.waist)?f1(r.waist):''}</td><td class="act"><button type="button" class="ghost" data-wdel="${esc(r.id)}">Удалить</button></td></tr>`}).join('')
+    :'<tr><td colspan="5" class="sub">Взвешиваний пока нет. Записывайте вес утром, натощак, 2–3 раза в неделю.</td></tr>';
   drawCharts()}
 $('#wtb').addEventListener('click',async e=>{const b=e.target.closest('[data-wdel]');if(!b||!needDb())return;const r=S.weights.find(x=>x.id===b.dataset.wdel);
   try{await S.db.doc('weights/'+b.dataset.wdel).delete();if(r)toast('Взвешивание удалено','Вернуть',()=>S.db.doc('weights/'+r.id).set(clean(r)).catch(dbErr))}catch(err){dbErr(err)}});
@@ -790,15 +849,51 @@ function chart(svg,w){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)retur
   const xl=W>360?`<text class="ct" x="${L}" y="${H-8}">${dShort(ymd(new Date(x0)))}</text><text class="ct" x="${W-R}" y="${H-8}" text-anchor="end">${dShort(ymd(new Date(x1)))}</text>`:'';
   svg.innerHTML=grid+g+area+(pts.length>1?`<path class="ln" d="${path(ks)}"/><path class="tr" d="${path(tr)}"/>`:'')+pts.map((p,i)=>`<circle class="pt${i===n?' last':''}" cx="${X(ts[i]).toFixed(1)}" cy="${Y(ks[i]).toFixed(1)}" r="${i===n?5:3}"/>`).join('')
     +`<text class="lv" x="${Math.min(lx,W-R)}" y="${Math.max(16,ly-12)}" text-anchor="${lx>W-80?'end':'middle'}">${f1(tr[n])} кг</text>`+xl}
-function drawCharts(){WHO.forEach(w=>{const s=document.getElementById('ch-'+w);if(s)chart(s,w)})}
+function drawCharts(){(S.me?[S.me]:[]).forEach(w=>{const s=document.getElementById('ch-'+w);if(s)chart(s,w)})}
 const ro=new ResizeObserver(drawCharts);ro.observe($('#charts'));
 
 /* ---------- cheers ---------- */
-function showCheers(){if(!S.me)return;const seen=num(ls.get('seenCheer',0));const fresh=S.cheers.filter(c=>c.to===S.me&&num(c.ts)>seen&&num(c.ts)>Date.now()-3*864e5);
+function showCheers(){if(!S.me)return;const seen=num(ls.get('seenCheer',0));const fresh=S.cheers.filter(c=>c.to===S.me&&c.from!==S.me&&num(c.ts)>seen&&num(c.ts)>Date.now()-3*864e5);
   if(!fresh.length)return;const c=fresh[0];toast(`${nm(c.from)}: «${c.text}»`);ls.set('seenCheer',Math.max(...fresh.map(x=>num(x.ts))))}
 
+/* ---------- friends ---------- */
+async function loadFriends(){if(!sb||!S.me)return;const {data,error}=await sb.rpc('friends_state');if(error||!data)return;
+  const before=friendIds().join();S.F={following:data.following||[],followers:data.followers||[],requests:data.requests||[]};
+  if(friendIds().join()!==before)S.db?.kickAll?.();render()}
+function renderFriends(){const n=S.F.requests.length;document.querySelectorAll('[data-tab=friends] .cnt').forEach(b=>{b.hidden=!n;b.textContent=n});
+  if($('[data-view=friends]').hidden||!S.me)return;
+  const mine=new Set(S.F.following.map(f=>String(f.email).toLowerCase()));
+  $('#freq').innerHTML=n?`<section class="card"><h2>Запросы на подписку</h2>${S.F.requests.map(r=>{const back=!mine.has(String(r.email).toLowerCase());
+    return `<div class="frow"><div><b>${esc(r.name||r.email)}</b>${r.name?`<small>${esc(r.email)}</small>`:''}<small>хочет видеть ваш дневник, воду, тренировки и вес</small></div><div class="chips">${back?`<button type="button" data-acc="${esc(r.id)}" data-back="1">Принять и подписаться в ответ</button>`:''}<button type="button" class="${back?'ghost':''}" data-acc="${esc(r.id)}">Принять</button><button type="button" class="ghost" data-rej="${esc(r.id)}">Отклонить</button></div></div>`}).join('')}</section>`:'';
+  const ids=friendIds();
+  if(ids.length){const sc=[S.me,...ids].map(w=>({w,s:weekScore(w)})).sort((a,b)=>b.s-a.s),mx=Math.max(1,...sc.map(x=>x.s));
+    const lead=sc[0].s===sc[1].s?'Пока ничья':`Лидирует ${nm(sc[0].w)}`;
+    $('#fbattle').innerHTML=`<section class="card"><div class="who"><h2>Битва недели</h2><span class="sub">${esc(lead)}, с понедельника</span></div><div class="battle">${sc.map(x=>`<div class="brow"><b>${esc(x.w===S.me?'Вы':nm(x.w))}</b><span class="bar"><i style="width:${x.s/mx*100}%;background:var(--${x.w===S.me?'c':'p'})"></i></span><span class="num" style="font:700 22px var(--display)">${x.s}</span></div>`).join('')}</div><p class="sub" style="margin:10px 0 0">Очки за каждый день: +2 калории в плане, +1 норма белка, +1 тренировка, +1 норма воды.</p></section>`}
+  else $('#fbattle').innerHTML='';
+  $('#fpeople').innerHTML=ids.map(w=>personCard(w,true)).join('');
+  const row=(title,sub,btn)=>`<div class="frow"><div><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>${btn}</div>`;
+  const acc=S.F.following.filter(f=>f.status==='accepted'),pend=S.F.following.filter(f=>f.status!=='accepted');
+  $('#flists').innerHTML=`<section class="card"><h2>Я подписан(а)</h2>${S.F.following.length?[...acc.map(f=>row(f.name||f.email,f.name?f.email:'',`<button type="button" class="ghost" data-unf="${esc(f.email)}">Отписаться</button>`)),
+      ...pend.map(f=>row(f.email,'ждёт подтверждения',`<button type="button" class="ghost" data-unf="${esc(f.email)}">Отменить запрос</button>`))].join(''):'<p class="sub">Пока ни на кого. Отправьте запрос формой выше.</p>'}</section>
+    <section class="card"><h2>Мои подписчики</h2>${S.F.followers.length?S.F.followers.map(f=>row(f.name||f.email,f.name?f.email:'',`<button type="button" class="ghost" data-rmf="${esc(f.id)}">Убрать</button>`)).join(''):'<p class="sub">Ваш дневник сейчас никто не видит.</p>'}</section>`}
+const fErr=e=>{const m=String(e?.message||'');return /self/.test(m)?'Это ваша почта.':/bad_email/.test(m)?'Проверьте адрес почты.':/too_many/.test(m)?'Слишком много неподтверждённых запросов. Отмените лишние.':'Не получилось. Проверьте связь и попробуйте ещё раз.'};
+$('#fform').addEventListener('submit',async e=>{e.preventDefault();const em=$('#femail').value.trim().toLowerCase();if(!em){$('#femail').focus();return}if(!sb)return;
+  const b=$('#fbtn');b.disabled=true;const {error}=await sb.rpc('request_follow',{target:em});b.disabled=false;
+  if(error){$('#fmsg').textContent=fErr(error);return}
+  $('#femail').value='';$('#fmsg').textContent=`Запрос для ${em} отправлен. Когда его примут, дневник появится здесь. Если человек ещё не зарегистрирован, запрос дождётся его.`;loadFriends()});
+$('[data-view=friends]').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!sb)return;const d=b.dataset;
+  if(d.cheer){S.cheerOpen=S.cheerOpen===d.cheer?null:d.cheer;renderFriends();return}
+  if(d.send){const [w,i]=d.send.split('|');if(!needDb())return;S.cheerOpen=null;
+    try{await S.db.collection('cheers').add({to:w,from:S.me,text:CHEERS[+i],ts:Date.now()});toast(`Отправлено: ${nm(w)}`)}catch(err){dbErr(err)}renderFriends();return}
+  let call=null;
+  if(d.acc)call=['respond_follow',{from_user:d.acc,accept:true,follow_back:!!d.back},d.back?'Принято. Ваш запрос в ответ отправлен.':'Принято: теперь вас видят.'];
+  if(d.rej)call=['respond_follow',{from_user:d.rej,accept:false,follow_back:false},'Запрос отклонён'];
+  if(d.unf||d.rmf){if(d.sure!=='1'){const t=b.textContent;d.sure='1';b.textContent='Точно?';setTimeout(()=>{if(b.isConnected){d.sure='';b.textContent=t}},3000);return}
+    call=d.unf?['unfollow',{target_email:d.unf},'Готово']:['remove_follower',{from_user:d.rmf},'Подписчик убран']}
+  if(!call)return;b.disabled=true;const {error}=await sb.rpc(call[0],call[1]);b.disabled=false;if(error){toast(fErr(error));return}toast(call[2]);loadFriends()});
+
 /* ---------- data ---------- */
-let rq=0;function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderSegs();renderDiary();renderChips();renderProducts();renderPlan();renderWeights();renderStats()})}
+let rq=0;function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderSegs();renderDiary();renderChips();renderProducts();renderPlan();renderWeights();renderStats();renderFriends()})}
 let unOld=[];
 function subOld(){unOld.forEach(u=>u());unOld=[];S.old=[];S.dold={};if(!S.db||inWin(S.date))return;
   unOld.push(S.db.collection('log').where('date','==',S.date).onSnapshot(s=>{S.old=s.docs.map(d=>({...d.data(),id:d.id}));render()},dbErr));
@@ -806,13 +901,14 @@ function subOld(){unOld.forEach(u=>u());unOld=[];S.old=[];S.dold={};if(!S.db||in
 renderPChips();renderRRows();renderSegs();renderDiary();renderChips();renderProducts();renderPlan();renderWeights();route();
 /* ---------- Supabase: data adapter ---------- */
 // Same small document API the page was written against: collection/where/orderBy/limit/onSnapshot/add, doc/set/update/delete.
-function makeDb(sb){
+function makeDb(sb,me,onFollows){
   const subs=new Set(),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
   const errOf=e=>({code:e?.code==='42501'||/row-level security|permission denied/i.test(e?.message||'')?'invalid_argument':'unavailable',message:e?.message||String(e)});
   const meta={fromCache:false,hasPendingWrites:false};
   const snap=rows=>({docs:rows.map(r=>({id:r.id,exists:true,data:()=>r.data,metadata:meta})),size:rows.length,empty:!rows.length,metadata:meta,docChanges:()=>[]});
   const refresh=c=>{for(const x of subs)if(x.coll===c)x.kick()};
-  const channel=sb.channel('docs-'+uid()).on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const c=p.new?.coll||p.old?.coll;if(c)refresh(c);else subs.forEach(x=>x.kick())}).subscribe();
+  const channel=sb.channel('docs-'+uid()).on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const c=p.new?.coll||p.old?.coll;if(c)refresh(c);else subs.forEach(x=>x.kick())})
+    .on('postgres_changes',{event:'*',schema:'public',table:'follows'},()=>{if(onFollows)onFollows()}).subscribe();
   function q(coll,fl=[],ord=null,lim=null){
     const run=async()=>{const out=[];for(let from=0;;from+=1000){let r=sb.from('docs').select('id,data').eq('coll',coll);
         for(const [f,op,v] of fl){const col='data->>'+f;r=op==='=='?r.eq(col,v):op==='>='?r.gte(col,v):op==='<='?r.lte(col,v):op==='>'?r.gt(col,v):op==='<'?r.lt(col,v):r}
@@ -827,22 +923,23 @@ function makeDb(sb){
         subs.add(x);x.kick();return()=>{alive=false;subs.delete(x)}},
       doc:id=>doc(coll+'/'+(id||uid())),add:async d=>{const ref=doc(coll+'/'+uid());await ref.set(d);return ref}}}
   function doc(path){const i=path.lastIndexOf('/'),coll=path.slice(0,i),id=path.slice(i+1);
-    const read=async()=>{const {data,error}=await sb.from('docs').select('data').eq('coll',coll).eq('id',id).maybeSingle();if(error)throw errOf(error);return data};
-    const set=async d=>{const {error}=await sb.from('docs').upsert({coll,id,data:d,updated_at:new Date().toISOString()});if(error)throw errOf(error);refresh(coll)};
+    const read=async()=>{const {data,error}=await sb.from('docs').select('data').eq('owner',me).eq('coll',coll).eq('id',id).maybeSingle();if(error)throw errOf(error);return data};
+    const set=async d=>{const {error}=await sb.from('docs').upsert({owner:me,coll,id,data:d,updated_at:new Date().toISOString()},{onConflict:'owner,coll,id'});if(error)throw errOf(error);refresh(coll)};
     return {id,path,set,get:async()=>{const d=await read();return {id,exists:!!d,data:()=>d?.data,metadata:meta}},
       update:async patch=>{const d=await read();if(!d)throw {code:'invalid_argument',message:'not found'};await set({...d.data,...patch})},
-      delete:async()=>{const {error}=await sb.from('docs').delete().eq('coll',coll).eq('id',id);if(error)throw errOf(error);refresh(coll)}}}
-  return {collection:c=>q(c),doc:p=>doc(p),close:()=>sb.removeChannel(channel)}}
+      delete:async()=>{const {error}=await sb.from('docs').delete().eq('owner',me).eq('coll',coll).eq('id',id);if(error)throw errOf(error);refresh(coll)}}}
+  return {collection:c=>q(c),doc:p=>doc(p),kickAll:()=>subs.forEach(x=>x.kick()),close:()=>sb.removeChannel(channel)}}
 
 /* ---------- data subscriptions ---------- */
 let dataUns=[];
 function stopData(){dataUns.forEach(u=>{try{u()}catch(e){}});dataUns=[];unOld.forEach(u=>u());unOld=[];if(S.db?.close)S.db.close();S.db=null;
-  Object.assign(S,{profiles:{},products:[],logs:[],old:[],dwin:{},dold:{},weights:[],cheers:[],planBuilt:false});rebuild()}
+  Object.assign(S,{profiles:{},products:[],logs:[],old:[],dwin:{},dold:{},weights:[],cheers:[],planBuilt:false,F:{following:[],followers:[],requests:[]}});rebuild()}
 function startData(sb){
-  const db=S.db=makeDb(sb);
+  const db=S.db=makeDb(sb,S.me,()=>loadFriends());
   const timer=setTimeout(()=>note('Данные пока не загрузились. Проверьте интернет: записи появятся, когда связь восстановится.'),10000);
   const ok=()=>{clearTimeout(timer);if($('#note').textContent.startsWith('Данные пока'))note('')};const fail=e=>{clearTimeout(timer);dbErr(e)};
-  dataUns.push(db.collection('profiles').onSnapshot(s=>{ok();const p={};s.docs.forEach(d=>p[d.id]=d.data());S.profiles=p;render()},fail));
+  dataUns.push(db.collection('profiles').onSnapshot(s=>{ok();const p={};s.docs.forEach(d=>p[d.id]=d.data());S.profiles=p;
+    if(!p[S.me]&&!A.sentToPlan){A.sentToPlan=true;location.hash='#plan'}render()},fail));
   dataUns.push(db.collection('products').onSnapshot(s=>{ok();S.products=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(String(b.name),'ru'));if(S.pick)S.pick=S.products.find(p=>p.id===S.pick.id)||null;render()},fail));
   dataUns.push(db.collection('weights').onSnapshot(s=>{ok();S.weights=s.docs.map(d=>({...d.data(),id:d.id}));render()},fail));
   dataUns.push(db.collection('log').where('date','>=',winStart).onSnapshot(s=>{ok();S.logs=s.docs.map(d=>({...d.data(),id:d.id}));rebuild();render()},fail));
@@ -880,13 +977,15 @@ $('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)ret
   }catch(err){$('#authMsg').textContent=authErr(err)}finally{btn.disabled=false;$('#aPass').value=''}});
 async function onSession(session){
   if(A.recovery)return;
-  if(!session){A.started=false;stopData();$('#userbox').hidden=true;authMode('login');showAuth(true);return}
+  if(!session){A.started=false;stopData();S.me=null;$('#userbox').hidden=true;authMode('login');showAuth(true);return}
+  if(A.started&&S.me===session.user.id)return;
+  if(A.started){A.started=false;stopData()}
   $('#uemail').textContent=session.user.email||'';$('#userbox').hidden=false;
-  const {data:person,error}=await sb.rpc('my_person');
-  if(error){authMode('denied','Не удалось проверить доступ: '+error.message);showAuth(true);return}
-  if(person!=='he'&&person!=='she'){authMode('denied',`Аккаунт ${session.user.email} пока не допущен к дневнику. Добавьте этот адрес в таблицу members в Supabase (как это сделать, написано в README) и обновите страницу.`);showAuth(true);return}
-  S.me=person;S.who=person;S.wwho=person;document.querySelector('.me').hidden=true;showAuth(false);
-  if(!A.started){A.started=true;startData(sb)}render()}
+  const {data:init,error}=await sb.rpc('init_me');
+  if(error){authMode('denied',/init_me|function|schema cache/i.test(error.message||'')?'База ещё старой версии. Запустите новый supabase/setup.sql в Supabase → SQL Editor и обновите страницу.':'Не удалось загрузить данные: '+error.message);showAuth(true);return}
+  S.me=session.user.id;S.who=S.me;S.wwho=S.me;S.email=session.user.email||'';
+  showAuth(false);A.started=true;startData(sb);loadFriends();
+  if(init?.claimed)toast(`Перенесли ваши записи из старой версии: ${init.claimed}`);render()}
 if(!sb){authMode('config','Заполните адрес проекта и публичный ключ Supabase в файле config.js (инструкция в README).');showAuth(true)}
 else{authMode('login','Проверяем вход…');$('#authBtn').hidden=true;
   sb.auth.onAuthStateChange((ev,session)=>{
