@@ -563,7 +563,7 @@ $('#dpick').addEventListener('change',e=>{if(e.target.value)go(e.target.value)})
 let hi=0,matches=[];
 function showSug(){const q=$('#q').value.trim().toLowerCase(),sug=$('#sug');
   if(!q){sug.hidden=true;$('#q').setAttribute('aria-expanded','false');return}
-  const pos=p=>String(p.name).toLowerCase().indexOf(q);
+  const pos=p=>{const i=String(p.name).toLowerCase().indexOf(q);return i>=0?i:p.sr&&String(p.sr).toLowerCase().includes(q)?999:-1};
   matches=S.products.filter(p=>pos(p)>=0).sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||pos(a)-pos(b)||String(a.name).localeCompare(String(b.name),'ru')).slice(0,8);
   hi=0;sug.innerHTML=matches.length?matches.map((p,i)=>`<button type="button" data-i="${i}" class="${i===0?'hi':''}"><span>${p.fav?'★ ':''}${esc(p.name)}</span><small class="num">${fmt(p.kcal)} ккал · Б ${f1(p.p)}</small></button>`).join('')
     :'<div class="sub" style="padding:10px 12px">Такого продукта нет. Добавьте его во вкладке «Продукты» или запишите словами.</div>';
@@ -684,7 +684,7 @@ $('#pc').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 function renderPChips(){$('#pchips').innerHTML=[['','Все'],['fav','★ Избранное'],...CATS.map(c=>[c,c])].map(([v,l])=>`<button type="button" class="chip" data-cat="${esc(v)}" aria-pressed="${S.pcat===v}">${l}</button>`).join('')}
 $('#pchips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){S.pcat=b.dataset.cat;renderPChips();renderProducts()}});
 $('#ps').addEventListener('input',e=>{S.pq=e.target.value.trim().toLowerCase();renderProducts()});
-function renderProducts(){const rows=S.products.filter(p=>(!S.pcat||(S.pcat==='fav'?p.fav:p.cat===S.pcat))&&(!S.pq||String(p.name).toLowerCase().includes(S.pq)));
+function renderProducts(){const rows=S.products.filter(p=>(!S.pcat||(S.pcat==='fav'?p.fav:p.cat===S.pcat))&&(!S.pq||(p.name+" "+(p.sr||"")).toLowerCase().includes(S.pq)));
   $('#ptb').innerHTML=rows.length?rows.map(p=>{const pd=num(p.kcal)?num(p.p)/num(p.kcal)*100:0;
     return `<tr><td><button type="button" class="star" data-fav="${esc(p.id)}" aria-pressed="${!!p.fav}" aria-label="Избранное">${p.fav?'★':'☆'}</button> <b>${esc(p.name)}</b><small>${esc(p.cat)}${num(p.ug)?` · 1 ${esc(p.u||'шт')} = ${fmt(p.ug)} г`:''}${p.items?` · ${p.items.length} ${plural(p.items.length,['ингредиент','ингредиента','ингредиентов'])}`:''}</small></td>
     <td class="n">${fmt(p.kcal)}</td><td class="n">${f1(p.p)}</td><td class="n">${f1(p.f)}</td><td class="n">${f1(p.c)}</td><td class="n">${f1(pd)}</td>

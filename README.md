@@ -19,7 +19,8 @@
    ```
    `he` и `she` — чей профиль, дневник и вес будут открываться у этого человека по умолчанию.
 4. **Authentication → URL Configuration**: в **Site URL** укажите адрес сайта на GitHub Pages (например `https://Werineld.github.io/deficit-tracker/`) и добавьте его же в **Redirect URLs**. Иначе ссылки из писем (подтверждение почты, сброс пароля) поведут не туда.
-5. **Project Settings → API**: скопируйте **Project URL** и ключ **anon public** (или **publishable**).
+5. По желанию: запустите [`supabase/serbian-products.sql`](supabase/serbian-products.sql), это ещё 191 продукт из сербских магазинов (Maxi, Idea и др.). Искать их можно и по-русски, и по сербскому названию с упаковки.
+6. **Project Settings → API**: скопируйте **Project URL** и ключ **anon public** (или **publishable**).
 
 ### 2. Подключить сайт
 Впишите URL и публичный ключ в [`config.js`](config.js) и закоммитьте. Секретный ключ (`service_role` / `secret`) туда не кладите никогда.
@@ -38,6 +39,7 @@
 | `config.js` | адрес Supabase и публичный ключ |
 | `supabase/schema.sql` | таблицы `members` и `docs`, правила доступа (RLS), realtime |
 | `supabase/products.json` | стартовый список продуктов |
+| `supabase/serbian-products.json` | продукты из сербских магазинов; SQL к ним: `node scripts/build-serbian.mjs` |
 | `supabase/setup.sql` | собирается из двух файлов выше: `node scripts/build-setup.mjs` |
 
 Все данные лежат в одной таблице `docs` (`coll`, `id`, `data jsonb`): коллекции `profiles`, `products`, `log`, `days`, `weights`, `cheers`. Писать и читать её может только вошедший пользователь, чей адрес есть в `members`.
